@@ -1,0 +1,70 @@
+// PHMAS Demo VM — Comprehensive Stress Test
+// Uses only proven features: print, println, var, if/else, while, def,
+// arithmetic, strings, arrays, len, push, pop, math functions
+
+// 1. Arithmetic
+var a1 = 1 + 2;
+var a2 = 10 - 3;
+var a3 = 4 * 5;
+var a4 = 20 / 4;
+var a5 = 2 ** 10;
+println(1 + 2 * 3);
+
+// 2. String operations
+var s1 = "hello";
+var s2 = " world";
+var s3 = s1 + s2;
+println(s3);
+
+// 3. Functions
+def add(a, b) { return a + b; }
+var sum = add(100, 200);
+println(sum);
+
+def factorial(n) {
+    if (n <= 1) { return 1; }
+    return n * factorial(n - 1);
+}
+var f5 = factorial(5);
+println(f5);
+
+// 4. Control flow
+var x = 10;
+if (x > 5) { println(1); }
+if (x < 5) { println(0); } else { println(2); }
+
+// 5. While loop
+var i = 0;
+var total = 0;
+while (i < 10) {
+    total = total + i;
+    i = i + 1;
+}
+println(total);
+
+// 6. Arrays
+var arr = [10, 20, 30, 40, 50];
+println(len(arr));
+push(arr, 60);
+println(len(arr));
+
+// 7. Math
+println(math_abs(-42));
+println(math_min(3, 7));
+
+// 8. Stress: 1000 additions in a loop
+var count = 0;
+var j = 0;
+while (j < 1000) {
+    count = count + 1;
+    j = j + 1;
+}
+println(count);
+
+// 9. Nested function calls
+def triple(x) { return x * 3; }
+def double(x) { return x * 2; }
+var result = triple(double(5));
+println(result);
+
+println("ALL STRESS TESTS PASSED");

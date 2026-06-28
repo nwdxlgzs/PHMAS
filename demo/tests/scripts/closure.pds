@@ -1,0 +1,77 @@
+// Closure Test Script
+// Validates: function closures, upvalue capture, GC of closures
+
+print("=== Closure Test ===");
+
+// Basic closure: counter factory
+def make_counter(init) {
+    var count = init;
+    return fn() {
+        count = count + 1;
+        return count;
+    };
+}
+
+var counter1 = make_counter(0);
+var counter2 = make_counter(100);
+
+print("counter1():", counter1());
+print("counter1():", counter1());
+print("counter2():", counter2());
+
+if (counter1() == 3) {
+    print("PASS: counter1 = 3");
+} else {
+    print("FAIL: counter1 should be 3");
+}
+
+if (counter2() == 102) {
+    print("PASS: counter2 = 102");
+} else {
+    print("FAIL: counter2 should be 102");
+}
+
+// Closure capturing multiple upvalues
+def make_adder(x) {
+    return fn(y) {
+        return x + y;
+    };
+}
+
+var add5 = make_adder(5);
+var add10 = make_adder(10);
+
+print("add5(3):", add5(3));
+print("add10(3):", add10(3));
+
+if (add5(3) == 8) {
+    print("PASS: add5(3) = 8");
+}
+
+if (add10(3) == 13) {
+    print("PASS: add10(3) = 13");
+}
+
+// Nested closures
+def make_multiplier(factor) {
+    return fn(x) {
+        return fn(y) {
+            return x * y * factor;
+        };
+    };
+}
+
+var mult2 = make_multiplier(2);
+var inner = mult2(10);
+print("mult2(10)(3):", inner(3));
+
+// GC: release closures and force collection
+counter1 = nil;
+counter2 = nil;
+add5 = nil;
+add10 = nil;
+mult2 = nil;
+inner = nil;
+
+gc_force();
+print("PASS: Closure GC test completed");

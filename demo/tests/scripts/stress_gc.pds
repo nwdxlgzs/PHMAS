@@ -1,0 +1,79 @@
+// GC Stress Test — heavy allocation/deallocation patterns
+// Validates GC correctness under pressure
+
+print("=== GC Stress Test ===");
+
+// Test 1: Allocate and discard rapidly
+print("Test 1: Rapid allocation...");
+var i = 0;
+while (i < 5000) {
+    var x = "test string " + str(i);
+    var y = [];
+    var j = 0;
+    while (j < 10) {
+        push(y, j);
+        j = j + 1;
+    }
+    i = i + 1;
+}
+print("  created 50000+ objects");
+gc_force();
+print("  GC survived");
+
+// Test 2: Deeply nested arrays
+print("Test 2: Nested structures...");
+var nested = [];
+var level = 0;
+var current = nested;
+while (level < 100) {
+    var inner = [];
+    push(current, inner);
+    current = inner;
+    level = level + 1;
+}
+print("  created 100-level nesting");
+gc_force();
+nested = nil;
+gc_force();
+print("  GC collected nested structure");
+
+// Test 3: String concat stress
+print("Test 3: String stress...");
+var s = "";
+i = 0;
+while (i < 1000) {
+    s = s + "a";
+    i = i + 1;
+}
+print("  created 1000-char string, len:", len(s));
+assert(len(s) == 1000, "string length");
+
+// Test 4: Map stress
+print("Test 4: Map stress...");
+var m = {};
+i = 0;
+while (i < 200) {
+    m = nil; // discard previous
+    m = {};
+    var k = 0;
+    while (k < 50) {
+        m = nil; // let GC collect
+        k = k + 1;
+    }
+    i = i + 1;
+}
+gc_force();
+print("  GC survived map stress");
+
+// Test 5: Cyclic references
+print("Test 5: Cycles...");
+var a = [];
+var b = [];
+push(a, b);
+push(b, a);
+a = nil;
+b = nil;
+gc_force();
+print("  GC collected cycle");
+
+print("PASS: GC stress test");

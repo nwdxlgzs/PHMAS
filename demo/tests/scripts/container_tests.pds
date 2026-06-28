@@ -1,0 +1,76 @@
+// Container Tests — Array, Map, and GC interaction
+print("=== Container Tests ===");
+
+// Array basics
+var arr = [1, 2, 3, 4, 5];
+assert(len(arr) == 5, "array length");
+assert(arr[0] == 1, "array[0]");
+assert(arr[4] == 5, "array[4]");
+
+// Push/Pop
+push(arr, 6);
+assert(len(arr) == 6, "push");
+assert(arr[5] == 6, "push value");
+
+var last = pop(arr);
+assert(last == 6, "pop value");
+assert(len(arr) == 5, "pop length");
+
+// Array contains
+assert(array_contains(arr, 3), "array_contains yes");
+assert(!array_contains(arr, 99), "array_contains no");
+
+// Array reverse
+array_reverse(arr);
+assert(arr[0] == 5, "reverse[0]");
+assert(arr[4] == 1, "reverse[4]");
+
+// Map basics
+var m = {};
+m["hello"] = "world";
+m["answer"] = 42;
+assert(m["hello"] == "world", "map get");
+assert(m["answer"] == 42, "map get int");
+assert(map_contains(m, "hello"), "map_contains");
+assert(!map_contains(m, "nope"), "map_contains no");
+
+// Map remove
+assert(map_remove(m, "hello"), "map_remove");
+assert(!map_contains(m, "hello"), "after remove");
+
+// Map clear
+var m2 = {1: "a", 2: "b", 3: "c"};
+assert(len(m2) == 3, "map len");
+map_clear(m2);
+assert(len(m2) == 0, "map clear");
+
+// GC: containers with GC-managed elements
+print("Container GC test...");
+var i = 0;
+while (i < 500) {
+    var tmp_arr = [];
+    var k = 0;
+    while (k < 20) {
+        push(tmp_arr, "element " + str(k));
+        k = k + 1;
+    }
+    var tmp_map = {};
+    k = 0;
+    while (k < 10) {
+        tmp_map = nil; // discard
+        k = k + 1;
+    }
+    i = i + 1;
+}
+gc_force();
+print("  GC survived container stress");
+
+// Edge: nested containers with self-reference
+var cyclic_arr = [];
+push(cyclic_arr, cyclic_arr);
+assert(array_contains(cyclic_arr, cyclic_arr), "self-ref array");
+cyclic_arr = nil;
+gc_force();
+print("  GC collected self-ref array");
+
+print("PASS: container tests");

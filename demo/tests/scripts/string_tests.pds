@@ -1,0 +1,52 @@
+// String Library Tests
+// Validates all string native functions
+
+print("=== String Tests ===");
+
+// Upper/Lower
+var s = "Hello World";
+var u = str_upper(s);
+print("upper:", u);
+assert(u == "HELLO WORLD", "str_upper");
+
+var l = str_lower(s);
+print("lower:", l);
+assert(l == "hello world", "str_lower");
+
+// Trim
+var t = str_trim("  hello  ");
+print("trim:", t);
+assert(t == "hello", "str_trim");
+
+// Contains
+assert(str_contains("hello world", "lo wo"), "str_contains yes");
+assert(!str_contains("hello world", "xyz"), "str_contains no");
+
+// Starts/Ends
+assert(str_starts_with("hello world", "hello"), "str_starts_with");
+assert(!str_starts_with("hello world", "world"), "str_starts_with no");
+assert(str_ends_with("hello world", "world"), "str_ends_with");
+
+// Replace
+var r = str_replace("ababab", "ab", "X");
+print("replace ab->X:", r);
+assert(r == "XXX", "str_replace");
+
+// Split
+var parts = str_split("a,b,c", ",");
+print("split count:", len(parts));
+assert(len(parts) == 3, "str_split count");
+assert(parts[0] == "a", "str_split[0]");
+assert(parts[1] == "b", "str_split[1]");
+
+// Join
+var joined = str_join(parts, "-");
+print("joined:", joined);
+assert(joined == "a-b-c", "str_join");
+
+// Edge cases
+assert(str_trim("") == "", "trim empty");
+assert(str_trim("   ") == "", "trim spaces");
+assert(len(str_split("", ",")) >= 1, "split empty");
+
+print("PASS: string tests");

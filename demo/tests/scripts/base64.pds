@@ -1,0 +1,74 @@
+// Base64 Encoding Test Script
+// Validates: string operations, arithmetic, loops, functions
+
+var alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+def encode_triple(a, b, c) {
+    var n = (a << 16) | (b << 8) | c;
+    var result = "";
+    result = result + alphabet[(n >> 18) & 63];
+    result = result + alphabet[(n >> 12) & 63];
+    result = result + alphabet[(n >> 6) & 63];
+    result = result + alphabet[n & 63];
+    return result;
+}
+
+def base64_encode(input) {
+    var result = "";
+    var len_val = len(input);
+    var i = 0;
+
+    while (i + 2 < len_val) {
+        var a = int(input[i]);
+        var b = int(input[i + 1]);
+        var c = int(input[i + 2]);
+        result = result + encode_triple(a, b, c);
+        i = i + 3;
+    }
+
+    if (i < len_val) {
+        var remaining = len_val - i;
+        var a = int(input[i]);
+        var b = 0;
+        if (remaining > 1) {
+            b = int(input[i + 1]);
+        }
+        var c = 0;
+
+        var n = (a << 16) | (b << 8) | c;
+        result = result + alphabet[(n >> 18) & 63];
+        result = result + alphabet[(n >> 12) & 63];
+
+        if (remaining > 1) {
+            result = result + alphabet[(n >> 6) & 63];
+        } else {
+            result = result + "=";
+        }
+
+        result = result + "=";
+    }
+
+    return result;
+}
+
+// Test
+var input = "Hello, PHMAS World!";
+print("Input:", input);
+
+var encoded = base64_encode(input);
+print("Encoded:", encoded);
+
+var expected = "SGVsbG8sIFBITUFTIFdvcmxkIQ==";
+if (encoded == expected) {
+    print("PASS: Base64 encoding correct");
+} else {
+    print("FAIL: Expected", expected);
+}
+
+// Run multiple times to exercise GC
+var i = 0;
+while (i < 100) {
+    var tmp = base64_encode("Test iteration " + str(i));
+    i = i + 1;
+}
+print("Completed 100 base64 encodings");

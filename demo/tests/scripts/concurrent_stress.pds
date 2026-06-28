@@ -1,0 +1,53 @@
+// Concurrent Stress Test
+// Validates mutex and thread safety under concurrent allocation pressure
+
+print("=== Concurrent Stress Test ===");
+
+var done = false;
+
+def worker(id) {
+    var i = 0;
+    var local_sum = 0;
+    while (i < 2000) {
+        // Allocate temporary objects under GC pressure
+        var s = "worker " + str(id) + " iter " + str(i);
+        var arr = [];
+        var j = 0;
+        while (j < 20) {
+            push(arr, j);
+            j = j + 1;
+        }
+        local_sum = local_sum + len(arr);
+        i = i + 1;
+    }
+    return local_sum;
+}
+
+// Create worker threads
+print("Creating workers...");
+var t1 = thread_create(worker, 1);
+var t2 = thread_create(worker, 2);
+var t3 = thread_create(worker, 3);
+var t4 = thread_create(worker, 4);
+
+// Trigger GC while threads are running
+var i = 0;
+while (i < 10) {
+    sleep(5);
+    gc_force();
+    i = i + 1;
+}
+
+// Join all threads
+print("Joining...");
+var r1 = thread_join(t1);
+var r2 = thread_join(t2);
+var r3 = thread_join(t3);
+var r4 = thread_join(t4);
+
+print("Results:", r1, r2, r3, r4);
+assert(r1 == 40000, "worker 1 result");
+assert(r2 == 40000, "worker 2 result");
+
+gc_force();
+print("PASS: concurrent stress test");

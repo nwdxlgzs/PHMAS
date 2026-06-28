@@ -1,0 +1,42 @@
+// GC Cycle Test Script
+// Validates: Mark-Sweep correctly handles cycles (self-referential structures)
+
+print("=== GC Cycle Test ===");
+
+// Create a cycle: a → b → a
+var a = [];
+var b = [];
+push(a, b);
+push(b, a);
+
+// Now a and b reference each other
+print("Created mutual cycle: a[0] = b, b[0] = a");
+
+// Break external references
+a = nil;
+b = nil;
+
+print("Broke external references — cycle is now garbage");
+
+// Force GC — should collect the cycle
+var before = gc_stats();
+gc_force();
+var after = gc_stats();
+
+print("GC completed without crash — cycle handled correctly");
+
+// Create many cycles and verify GC doesn't infinite loop
+var i = 0;
+while (i < 1000) {
+    var x = [];
+    var y = [];
+    push(x, y);
+    push(y, x);
+    // x and y go out of scope each iteration
+    i = i + 1;
+}
+
+print("Created 1000 cycles");
+gc_force();
+print("GC after 1000 cycles — no crash, no infinite loop");
+print("PASS: GC cycle test");

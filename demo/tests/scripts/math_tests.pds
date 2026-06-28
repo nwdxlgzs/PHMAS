@@ -1,0 +1,56 @@
+// Math Library Tests
+// Validates all math native functions
+
+print("=== Math Tests ===");
+
+// Basic
+var a = math_abs(-42);
+print("abs(-42):", a);
+assert(a == 42, "math_abs");
+
+var m = math_min(3, 7);
+print("min(3,7):", m);
+assert(m == 3, "math_min");
+
+var M = math_max(3, 7);
+print("max(3,7):", M);
+assert(M == 7, "math_max");
+
+// Trig
+var s = math_sin(0);
+print("sin(0):", s);
+assert(s >= -0.0001 && s <= 0.0001, "math_sin");
+
+var c = math_cos(0);
+print("cos(0):", c);
+assert(c >= 0.9999 && c <= 1.0001, "math_cos");
+
+// Floor/Ceil/Round
+var f = math_floor(3.7);
+print("floor(3.7):", f);
+assert(f == 3, "math_floor");
+
+var ce = math_ceil(3.2);
+print("ceil(3.2):", ce);
+assert(ce == 4, "math_ceil");
+
+var r = math_round(3.5);
+print("round(3.5):", r);
+assert(r == 4, "math_round");
+
+// Sqrt
+var sq = math_sqrt(16);
+print("sqrt(16):", sq);
+assert(sq >= 3.999 && sq <= 4.001, "math_sqrt");
+
+// Log
+var lg = math_log(1);
+print("log(1):", lg);
+assert(lg >= -0.0001 && lg <= 0.0001, "math_log");
+
+// Random
+var rnd = math_random();
+print("random():", rnd);
+assert(rnd >= 0.0 && rnd <= 1.0, "math_random");
+
+print("PASS: math tests");
